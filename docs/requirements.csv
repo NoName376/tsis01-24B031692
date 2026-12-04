@@ -1,0 +1,39 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch language between Kazakh, Russian and English on every main page",high,1
+FR-02,FR,,Home block with a short introduction and a clear language selector,high,1
+FR-03,FR,,"Education block: KBTU, major and previous school",high,1
+FR-04,FR,,Subjects block: completed subjects or learning portfolio with accurate descriptions,high,1
+FR-05,FR,,"Activities block: interests, achievements and extracurricular activities",medium,2
+FR-06,FR,,"Projects block with links only to public, safe pages",high,1
+FR-07,FR,,Plans block: near-term and career plans,medium,2
+FR-08,FR,,"Contact block without private data, and a short privacy statement",high,1
+FR-09,FR,,Navigation reaches all 8 blocks; on small screens it opens from a Menu button,high,1
+FR-10,FR,,"Switching language also changes html lang, page title and meta description",high,1
+NFR-01,NFR,,Responsive: no horizontal scrolling at 375 px width,high,1
+NFR-02,NFR,,Usability: language can be changed in one click; any block is reachable in two clicks,medium,1
+NFR-03,NFR,,"Accessibility: WCAG 2.1 AA checks pass (axe-core), keyboard operable, alt text, translated accessible names",high,1
+NFR-04,NFR,,"Privacy: no phone, address, e-mail, student ID, grades or documents are published",high,1
+NFR-05,NFR,,"Security: HTTPS only, no secrets, CSP, external links use rel=noopener, no inline scripts",high,1
+NFR-06,NFR,,Performance: home page under 150 KB and loads in under 3 s,medium,2
+NFR-07,NFR,,Maintainability: texts separate from presentation; the three dictionaries have identical keys,medium,2
+NFR-08,NFR,,Correct UTF-8 output of Kazakh and Cyrillic letters,high,1
+US-01,US,FR-01,As a visitor I want to read the site in my own language so that I understand it,high,1
+US-02,US,FR-09,As a visitor on a phone I want a usable menu and no sideways scrolling,high,1
+US-03,US,FR-03,"As a recruiter I want to find education, subjects and plans quickly and see complete content",high,2
+US-04,US,FR-06,As a visitor I want project links that are safe and working,medium,1
+US-05,US,NFR-03,As a visitor using a keyboard or a screen reader I want the site to be operable and named correctly,high,1
+US-06,US,FR-08,As the owner I want to publish no private data and to explain this clearly,high,1
+AC-01,AC,US-01,"Given the home page, When I select RU, Then html lang is ru and all text and the title are Russian",high,1
+AC-02,AC,US-01,"Given the home page, When I select KK, Then html lang is kk and Kazakh letters display correctly",high,1
+AC-03,AC,US-01,"Given the home page in Russian, When I select EN, Then html lang is en and all text is English",high,1
+AC-12,AC,US-01,"Given I selected KK, When I open the site again or reload, Then the page is still in Kazakh",medium,2
+AC-13,AC,US-01,"Given an invalid ?lang value or blocked storage, When the page loads, Then it falls back to English and does not crash",medium,2
+AC-04,AC,US-02,"Given a 375 px wide screen, When I open the page in any language, Then there is no horizontal scrolling",high,1
+AC-05,AC,US-02,"Given a 375 px wide screen, When I tap Menu and then Projects, Then the menu closes and Projects is shown",high,1
+AC-06,AC,US-03,"Given the home page, When I look for the 8 blocks, Then each data-section block exists and the navigation lists them in order",high,1
+AC-14,AC,US-03,"Given the page in any language, When I read all blocks, Then no placeholder text remains",high,2
+AC-07,AC,US-04,"Given the Projects and Contact blocks, When I inspect external links, Then all use https and rel=noopener",medium,1
+AC-08,AC,US-04,"Given the page, When every internal link and asset is requested, Then all return 200 and none uses http://",high,1
+AC-09,AC,US-05,"Given any language, When I inspect the page, Then images have alt text, charset is utf-8, viewport and title exist, and aria-labels are translated",high,1
+AC-10,AC,US-05,"Given the keyboard only, When I press Tab and Enter, Then I can reach and press RU and aria-pressed updates",high,1
+AC-11,AC,US-06,"Given the Privacy block, When I read the site text in any language, Then the statement is present and no phone or e-mail appears",high,1
