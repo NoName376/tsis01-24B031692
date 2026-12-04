@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulaziz Bakhramov — Software Engineering student at KBTU</title>
+<meta name="description" content="Personal website of Abdulaziz Bakhramov, a Software Engineering student at KBTU.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-row">
+    <a class="brand" href="#intro" aria-label="Home">
+      <img src="assets/monogram.svg" width="40" height="40" alt="Monogram: letters A and B" data-i18n-attr="alt:img.monogram">
+      <span class="brand-name" data-i18n="name">Abdulaziz Bakhramov</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false">KK</button>
+      <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+  </div>
+  <nav id="nav" class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+    <a href="#intro" data-i18n="nav.intro">Home</a>
+    <a href="#education" data-i18n="nav.education">Education</a>
+    <a href="#subjects" data-i18n="nav.subjects">Subjects</a>
+    <a href="#activities" data-i18n="nav.activities">Activities</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#plans" data-i18n="nav.plans">Plans</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section data-section="intro" id="intro" aria-labelledby="h-intro" class="hero">
+    <p class="kicker" data-i18n="intro.role">Software Engineering student, KBTU</p>
+    <h1 id="h-intro" data-i18n="name">Abdulaziz Bakhramov</h1>
+    <p class="lead" data-i18n="intro.text">I am a student at the Kazakh-British Technical University. I am interested in designing and testing web applications and in using AI assistants together with human verification.</p>
+  </section>
+
+  <section data-section="education" id="education" aria-labelledby="h-education">
+    <h2 id="h-education" data-i18n="education.h">Education</h2>
+    <dl class="facts">
+      <dt data-i18n="education.uni.k">University</dt>
+      <dd data-i18n="education.uni.v">Kazakh-British Technical University (KBTU), Almaty, Kazakhstan</dd>
+      <dt data-i18n="education.major.k">Major</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+      <dt data-i18n="education.school.k">Previous school</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+    </dl>
+  </section>
+
+  <section data-section="subjects" id="subjects" aria-labelledby="h-subjects">
+    <h2 id="h-subjects" data-i18n="subjects.h">Subjects and learning portfolio</h2>
+    <ul class="cards">
+      <li>
+        <h3 data-i18n="subjects.se.t">Software Engineering</h3>
+        <p data-i18n="subjects.se.d">Autumn 2026, in progress. Requirements, UML design, testing, AI-assisted development, agentic code review and security. Evidence: Assignment 06 and this website.</p>
+      </li>
+      <li>
+        <h3 data-i18n="subjects.more.t">Other completed subjects</h3>
+        <p data-i18n="fill">[to be added by the author]</p>
+      </li>
+    </ul>
+  </section>
+
+  <section data-section="activities" id="activities" aria-labelledby="h-activities">
+    <h2 id="h-activities" data-i18n="activities.h">Interests, achievements and activities</h2>
+    <dl class="facts">
+      <dt data-i18n="activities.hobbies">Interests</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+      <dt data-i18n="activities.ach">Achievements</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+      <dt data-i18n="activities.extra">Extracurricular activities</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+    </dl>
+  </section>
+
+  <section data-section="projects" id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects" data-i18n="projects.h">Projects</h2>
+    <ul class="cards">
+      <li>
+        <h3 data-i18n="projects.p1.t">Student Event Organizer</h3>
+        <p data-i18n="projects.p1.d">A small TypeScript and Vite application with fictional data, built twice (code and Node-RED) to compare approaches. Tests, security checks and an agentic code review are documented.</p>
+        <p class="links">
+          <a href="https://smart-campus-room-av-qeo6.bolt.host/" rel="noopener noreferrer" target="_blank" data-i18n="projects.demo">Live demo</a>
+          <a href="https://github.com/NoName376/Software-Engineering/tree/main/assignment6/final" rel="noopener noreferrer" target="_blank" data-i18n="projects.source">Source code</a>
+        </p>
+      </li>
+      <li>
+        <h3 data-i18n="projects.p2.t">This website</h3>
+        <p data-i18n="projects.p2.d">A trilingual (Kazakh, Russian, English) static website made with an AI coding assistant and checked with documented requirements, tests and review.</p>
+        <p class="links">
+          <a href="https://github.com/NoName376/tsis01-24B031692" rel="noopener noreferrer" target="_blank" data-i18n="projects.source">Source code</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section data-section="plans" id="plans" aria-labelledby="h-plans">
+    <h2 id="h-plans" data-i18n="plans.h">Plans</h2>
+    <dl class="facts">
+      <dt data-i18n="plans.near.k">Near term</dt>
+      <dd data-i18n="plans.near.v">Keep improving testing and security practice: run an automatic test suite on every commit.</dd>
+      <dt data-i18n="plans.long.k">Career</dt>
+      <dd data-i18n="fill">[to be added by the author]</dd>
+    </dl>
+  </section>
+
+  <section data-section="contact" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact" data-i18n="contact.h">Contact</h2>
+    <p data-i18n="contact.text">The simplest way to reach me is my GitHub profile. No phone number, address or e-mail is published on this site.</p>
+    <p class="links"><a href="https://github.com/NoName376" rel="noopener noreferrer" target="_blank">GitHub: NoName376</a></p>
+  </section>
+
+  <section data-section="privacy" id="privacy" aria-labelledby="h-privacy">
+    <h2 id="h-privacy" data-i18n="privacy.h">Privacy statement</h2>
+    <p data-i18n="privacy.text">This site publishes only information that I chose to make public. It does not publish a phone number, home address, student ID, grades or documents. It sets no cookies and has no analytics. Only your language choice is stored in your own browser.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="footer">Educational project for KBTU Software Engineering, TSIS #01. Made with an AI coding assistant; reviewed by the author.</p>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

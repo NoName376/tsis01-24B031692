@@ -1,0 +1,62 @@
+:root {
+  --ink: #12263f; --muted: #4a5a6e; --paper: #eef2f5; --card: #ffffff; --line: #cfd8e2;
+  --accent: #1f4fd8; --mark: #f2b705; --focus: #b45309;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "DejaVu Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eef6; --muted: #aab7c6; --paper: #0e1824; --card: #162536; --line: #2a3b50; --accent: #8fb0ff; --mark: #f2b705; --focus: #fbbf24; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 20; }
+.skip:focus { left: .5rem; top: .5rem; }
+
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; gap: .75rem; padding: .5rem 1rem; max-width: 70rem; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-family: var(--serif); font-weight: 700; margin-right: auto; min-width: 0; }
+.brand img { border-radius: 8px; flex: none; }
+.brand-name { font-size: 1.05rem; }
+.lang { display: flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.lang button { font: 600 .85rem var(--sans); padding: .45rem .7rem; min-width: 2.75rem; min-height: 2.75rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.lang button + button { border-left: 1px solid var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.menu-btn { font: 600 .9rem var(--sans); min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; }
+.nav { display: none; flex-direction: column; padding: .25rem 1rem 1rem; max-width: 70rem; margin: 0 auto; }
+.nav.open { display: flex; }
+.nav a { padding: .6rem 0; min-height: 2.75rem; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.nav a:hover { color: var(--accent); }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+section { padding: 2rem 0 1rem; border-top: 1px solid var(--line); }
+.hero { border-top: 0; padding-top: 2.5rem; }
+.kicker { margin: 0 0 .25rem; color: var(--muted); font-size: .95rem; border-left: 4px solid var(--mark); padding-left: .6rem; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0 0 .75rem; }
+h1 { font-size: clamp(2rem, 8vw, 3.25rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+.lead { font-size: 1.2rem; max-width: 38rem; }
+.facts { display: grid; grid-template-columns: 1fr; gap: .15rem 1.5rem; margin: 0; }
+.facts dt { font-weight: 700; margin-top: .75rem; }
+.facts dd { margin: 0; color: var(--ink); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.cards li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.cards p { margin: 0 0 .5rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.foot { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+@media (min-width: 900px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 1.1rem; padding: 0 1rem .5rem; }
+  .nav a { border: 0; padding: .4rem 0; min-height: 0; font-size: .95rem; }
+  .facts { grid-template-columns: 11rem 1fr; }
+  .facts dt { margin-top: 0; }
+  .facts dd { margin-bottom: .6rem; }
+  main { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.noscript { margin: 0; padding: .6rem 1rem; background: var(--mark); color: #12263f; font-size: .9rem; }
