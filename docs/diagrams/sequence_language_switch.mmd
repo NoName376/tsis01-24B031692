@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser page (index.html)
+  participant A as app.js
+  participant C as content.js (I18N)
+  participant S as localStorage
+  V->>B: open site (?lang optional)
+  B->>A: load scripts
+  A->>A: choose language: query, stored, browser, default en
+  A->>C: read dictionary for language
+  A->>B: set html lang, title, meta description, texts, aria-pressed
+  V->>B: click RU button (data-testid lang-ru)
+  B->>A: click event
+  A->>S: save "ru" (try/catch, may be blocked)
+  A->>C: read dictionary ru
+  A->>B: update html lang=ru and all data-i18n elements
+  B-->>V: page in Russian, same scroll position

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420" width="240" height="420" font-family="Arial, sans-serif" font-size="11">
+<rect width="240" height="420" fill="#fff" stroke="#222"/>
+<rect width="240" height="44" fill="#eee" stroke="#222"/><rect x="8" y="7" width="28" height="28" fill="#ccc" stroke="#222"/><text x="42" y="26">Name</text>
+<rect x="104" y="8" width="26" height="26" fill="#ddd" stroke="#222"/><text x="108" y="25">KK</text><rect x="130" y="8" width="26" height="26" fill="#bbb" stroke="#222"/><text x="134" y="25">RU</text><rect x="156" y="8" width="26" height="26" fill="#ddd" stroke="#222"/><text x="160" y="25">EN</text>
+<rect x="188" y="8" width="44" height="26" fill="#fff" stroke="#222"/><text x="194" y="25">Menu</text>
+<rect x="16" y="64" width="208" height="64" fill="#f4f4f4" stroke="#999"/><text x="24" y="90" font-size="15" font-weight="bold">Name (H1)</text><text x="24" y="112">Short introduction</text>
+<rect x="16" y="140" width="208" height="50" fill="#f4f4f4" stroke="#999"/><text x="24" y="168">[education] stacked</text>
+<rect x="16" y="200" width="208" height="50" fill="#f4f4f4" stroke="#999"/><text x="24" y="228">[subjects] card</text>
+<rect x="16" y="260" width="208" height="50" fill="#f4f4f4" stroke="#999"/><text x="24" y="288">[projects] cards</text>
+<rect x="16" y="320" width="208" height="50" fill="#f4f4f4" stroke="#999"/><text x="24" y="348">[contact] [privacy]</text></svg>

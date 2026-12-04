@@ -1,0 +1,32 @@
+classDiagram
+  class IndexHtml {
+    +data-section blocks (8)
+    +data-i18n keys
+    +lang buttons (data-testid)
+    +menu button (data-testid=menu)
+  }
+  class ContentJs {
+    +I18N.kk
+    +I18N.ru
+    +I18N.en
+  }
+  class AppJs {
+    +pick(code)
+    +apply(code)
+    +setLang(code)
+    +menu toggle
+  }
+  class StyleCss {
+    +CSS variables (light, dark)
+    +mobile-first layout
+    +breakpoint 900px
+  }
+  class Browser {
+    +localStorage (language only)
+  }
+  IndexHtml --> StyleCss : links
+  IndexHtml --> ContentJs : loads
+  IndexHtml --> AppJs : loads
+  AppJs --> ContentJs : reads text
+  AppJs --> IndexHtml : updates DOM
+  AppJs --> Browser : saves language
