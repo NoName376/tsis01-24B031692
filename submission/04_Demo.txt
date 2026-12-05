@@ -1,0 +1,8 @@
+URL: https://   <-- PENDING: put the InfinityFree HTTPS URL here
+Commit: PENDING - 40-character SHA from `git rev-parse v1.0`
+Test credentials: not required
+Known limitations:
+- Single page: without JavaScript only English is shown
+- Language choice is stored in localStorage only
+- Contact is a GitHub profile link only
+- InfinityFree free hosting may be slow or temporarily unreachable

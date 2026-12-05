@@ -1,0 +1,22 @@
+{
+  "student_id": "24B031692",
+  "full_name": "Bakhramov Abdulaziz",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://",
+  "repo_url": "https://github.com/NoName376/tsis01-24B031692",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude (Claude Sonnet 5.5)",
+  "vibe_project_url": "",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "Single page: without JavaScript only English is shown",
+    "Language buttons need JavaScript; choice is stored in localStorage only",
+    "Contact is a GitHub profile link only; no e-mail or form",
+    "InfinityFree free hosting may be slow or temporarily unreachable"
+  ]
+}
