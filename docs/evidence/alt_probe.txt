@@ -1,0 +1,3 @@
+kk monogram alt = Монограмма: A және B әріптері
+ru monogram alt = Монограмма: буквы A и B
+en monogram alt = Monogram: letters A and B

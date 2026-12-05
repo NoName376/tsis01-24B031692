@@ -1,0 +1,26 @@
+test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+T-01,AC-01,language,"Open home, click RU","html lang=ru, Russian text and title","html lang=ru; education heading=""Образование""; title=""Бахрамов Абдулазиз — студент программной""",PASS,2026-12-06,docs/evidence/t01_ru.png,
+T-02,AC-02,language,"Open home, click KK","html lang=kk, Kazakh text and title","html lang=kk; education heading=""Білім""; title=""Бахрамов Абдулазиз — ҚБТУ бағдарламалық """,PASS,2026-12-06,docs/evidence/t02_kk.png,
+T-03,AC-03,language,"Open home, click RU then EN","html lang=en, English text","html lang=en; heading=""Education""",PASS,2026-12-06,docs/evidence/t03_en.png,
+T-04,AC-02,language,"Switch to KK, read page text",Kazakh-specific letters present (UTF-8 OK),Kazakh letters rendered in page text: іғҚқңүұӘәӨө,PASS,2026-12-06,,
+T-05,AC-04,responsive,"375 px wide, open page in each language",No horizontal scrolling,"scrollWidth<=375 in kk, ru, en",PASS,2026-12-06,docs/evidence/t05_mobile_ru.png,
+T-06,AC-05,navigation,"375 px: tap Menu, tap Projects","Menu opens, page scrolls to Projects, menu closes","menu hidden=True, open=True, closed after click=True, projects top=104px",PASS,2026-12-06,docs/evidence/t06_menu.png,
+T-07,AC-06,content,"Open home, query data-section blocks",8 required blocks present,all 8 data-section blocks present once,PASS,2026-12-06,,
+T-08,AC-07,links,List all external links,Every external link uses https and rel=noopener,"4 external links, all https with rel=noopener",PASS,2026-12-06,,
+T-09,AC-08,links,Request every internal link and asset; check anchors,All return 200; no http:// assets; no console errors,17 URLs checked; broken=[]; http://=[]; console errors=0,PASS,2026-12-06,,
+T-10,AC-09,accessibility,"In each language check img alt, charset, viewport, title",All present and non-empty,"alt text, charset utf-8, viewport and title OK in kk, ru, en",PASS,2026-12-06,,
+T-11,AC-10,accessibility,"Press Tab until RU is focused, press Enter",RU reachable and operable by keyboard; aria-pressed=true,"skip link first=""skip""; Tab reached RU; Enter switched; aria-pressed updated",PASS,2026-12-06,,
+T-12,AC-11,privacy,Read privacy block; scan text for phone/e-mail,Statement present; no phone or e-mail published,"privacy text present; no phone or e-mail pattern in kk, ru, en",PASS,2026-12-06,,
+T-13,AC-12,language,"Select KK, open the site again, reload",Language stays KK,after reload lang=kk/kk,PASS,2026-12-06,,
+T-14,AC-13,error handling,"Open ?lang=xx""><script>; block localStorage and switch to RU",Falls back to EN; no crash; switch works without storage,bad ?lang -> en; blocked storage still switches to ru; page errors=[],PASS,2026-12-06,,
+T-15,AC-14,content,Read all sections in every language,No placeholder text remains,"unfilled author fields left: {'kk': 0, 'ru': 0, 'en': 0}",PASS,2026-12-06,,"Fill src/js/content.js fields marked ""fill"" and the matching src/index.html entries"
+T-16,AC-01,language,"Compare translation keys of kk, ru, en",Same keys; no untranslated string,"keys per language: [53, 53, 53]; missing={'ru': [], 'kk': []}; identical-to-English={'ru': [], 'kk': []}",PASS,2026-12-06,,
+T-17,AC-01,language,Collect data-i18n keys from the page and look them up,"Every key exists in kk, ru and en",51 keys used in HTML; missing in dictionaries=[],PASS,2026-12-06,,
+T-18,,performance,"Load home page, sum resource sizes",Under 150 KB and 3 s,"resources 29.1 KB; load event at 60 ms (limit 150 KB, 3000 ms)",PASS,2026-12-06,,
+T-19,AC-06,navigation,Desktop: read nav links,Nav lists the 8 sections in order,"nav targets: ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']",PASS,2026-12-06,,
+T-20,AC-09,accessibility,"Switch language, read aria-label values",Accessible names are translated too,"aria-labels follow the selected language in kk, ru, en",PASS,2026-12-06,docs/evidence/review_probe_before.txt,src/index.html: brand link got data-i18n-attr
+T-21,,error handling,Disable JavaScript and open the page,English content and a notice are shown,"without JavaScript: English text and notice shown, 8 sections",PASS,2026-12-06,,
+T-22,AC-09,accessibility,"Switch language, compare visible brand text and aria-label",Accessible name contains the visible text (WCAG 2.5.3),"brand link accessible name contains its visible text in kk, ru, en",PASS,2026-12-06,,src/index.html: brand.label key (review R-05)
+T-23,AC-13,error handling,"Russian browser, open ?lang=xx","Falls back to English, not to the browser language",?lang=xx in a Russian browser -> html lang=en,PASS,2026-12-06,,src/js/app.js fromQuery (review R-01)
+T-24,AC-04,responsive,Landscape phone 667x320: open the menu,"Open menu fits the viewport (scrolls inside), page stays reachable","open menu: header height vs viewport [(667, 320, [311, 320, True]), (375, 667, [465.03125, 667, False])]",PASS,2026-12-06,,src/css/style.css .nav.open max-height (review R-06)
+T-25,AC-01,language,Scan the Kazakh dictionary for Russian-only letters and words,None found,"no Russian-only words or letters (ё, щ, и, или, для, чтобы) in the Kazakh dictionary",PASS,2026-12-06,,src/js/content.js (review R-02)

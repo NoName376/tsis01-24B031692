@@ -1,0 +1,2 @@
+before fix, RU page: brand aria-label = Home
+before fix, RU page: remaining English-only attributes: ['Home', 'Язык', 'Основная навигация']

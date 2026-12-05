@@ -1,0 +1,13 @@
+light/kk/1280 []
+light/kk/375 []
+light/ru/1280 []
+light/ru/375 []
+light/en/1280 []
+light/en/375 []
+dark/kk/1280 []
+dark/kk/375 []
+dark/ru/1280 []
+dark/ru/375 []
+dark/en/1280 []
+dark/en/375 []
+TOTAL violations: 0
