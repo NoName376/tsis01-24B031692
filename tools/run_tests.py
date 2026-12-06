@@ -2,7 +2,7 @@
 """Run the website tests in a real browser and write docs/tests.csv.
 Usage: python3 tools/run_tests.py <base_url> [--env local|deployed]
 Every row in tests.csv comes from an actual run of this script."""
-import csv, re, sys, datetime, pathlib, urllib.request, urllib.parse
+import csv, re, sys, json, subprocess, datetime, pathlib, urllib.request, urllib.parse
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip('/') + '/'
@@ -219,7 +219,7 @@ with sync_playwright() as p:
         for code, home in [('ru','Главная'),('kk','Басты бет'),('en','Home')]:
             ctx, pg, _ = fresh(b); pg.click(f'[data-testid="lang-{code}"]')
             labels = pg.eval_on_selector_all('[aria-label]', 'els=>els.map(e=>e.getAttribute("aria-label"))')
-            if home not in labels or (code != 'en' and 'Home' in labels): bad.append((code, labels))
+            if not any(l.endswith(home) for l in labels) or (code != 'en' and any(l.endswith('Home') for l in labels)): bad.append((code, labels))
             ctx.close()
         return not bad, 'aria-labels follow the selected language in kk, ru, en' if not bad else str(bad)
     rec('T-20','AC-09','accessibility','Switch language, read aria-label values','Accessible names are translated too', t_aria, 'docs/evidence/review_probe_before.txt', 'src/index.html: brand link got data-i18n-attr')
@@ -229,6 +229,41 @@ with sync_playwright() as p:
         txt = pg.inner_text('body'); n = pg.locator('[data-section]').count(); ctx.close()
         return ('Education' in txt and 'JavaScript' in txt and n == 8), f'without JavaScript: English text and notice shown, {n} sections'
     rec('T-21','','error handling','Disable JavaScript and open the page','English content and a notice are shown', t_nojs, '', '')
+
+    def t_label_in_name():
+        bad = []
+        for code in ('kk', 'ru', 'en'):
+            ctx, pg, _ = fresh(b); pg.click(f'[data-testid="lang-{code}"]')
+            vis = pg.inner_text('.brand-name').strip(); lab = pg.get_attribute('a.brand', 'aria-label')
+            if vis not in lab: bad.append((code, vis, lab))
+            ctx.close()
+        return not bad, 'brand link accessible name contains its visible text in kk, ru, en' if not bad else str(bad)
+    rec('T-22','AC-09','accessibility','Switch language, compare visible brand text and aria-label','Accessible name contains the visible text (WCAG 2.5.3)', t_label_in_name, '', 'src/index.html: brand.label key (review R-05)')
+
+    def t_bad_lang_ru_browser():
+        ctx = b.new_context(locale='ru-RU'); pg = ctx.new_page(); pg.goto(BASE + '?lang=xx', wait_until='load')
+        l1 = lang_of(pg)
+        pg.goto(BASE, wait_until='load'); pg.evaluate('localStorage.clear()')
+        ctx.close()
+        return l1 == 'en', f'?lang=xx in a Russian browser -> html lang={l1}'
+    rec('T-23','AC-13','error handling','Russian browser, open ?lang=xx','Falls back to English, not to the browser language', t_bad_lang_ru_browser, '', 'src/js/app.js fromQuery (review R-01)')
+
+    def t_short_viewport_menu():
+        res = []
+        for w, h in ((667, 320), (375, 667)):
+            ctx, pg, _ = fresh(b, w, h); pg.click('[data-testid="menu"]')
+            r = pg.evaluate("(()=>{const n=document.getElementById('nav');const hd=document.querySelector('header');const b=hd.getBoundingClientRect();return [b.height, innerHeight, n.scrollHeight>n.clientHeight]})()")
+            res.append((w, h, r)); ctx.close()
+        ok = all(r[0] <= r[1] + 1 for _, _, r in res)
+        return ok, f'open menu: header height vs viewport {res}'
+    rec('T-24','AC-04','responsive','Landscape phone 667x320: open the menu','Open menu fits the viewport (scrolls inside), page stays reachable', t_short_viewport_menu, '', 'src/css/style.css .nav.open max-height (review R-06)')
+
+    def t_kk_no_ru_words():
+        out = subprocess.run(['node','-e', "global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(window.I18N.kk))", str(ROOT/'src'/'js'/'content.js')],capture_output=True,text=True).stdout
+        kk = json.loads(out)
+        bad = {k: v for k, v in kk.items() if re.search(r'сквозн|\bи\b|\bили\b|\bдля\b|\bчтобы\b|\bчерез\b|[ёщ]', v.lower())}
+        return not bad, 'no Russian-only words or letters (ё, щ, и, или, для, чтобы) in the Kazakh dictionary' if not bad else str(list(bad))
+    rec('T-25','AC-01','language','Scan the Kazakh dictionary for Russian-only letters and words','None found', t_kk_no_ru_words, '', 'src/js/content.js (review R-02)')
 
     b.close()
 

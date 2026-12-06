@@ -2,53 +2,68 @@
   'use strict';
   var SUPPORTED = ['kk', 'ru', 'en'];
   var DEFAULT = 'en';
-  var KEY = 'site-lang';
+  var STORAGE_KEY = 'site-lang';
 
+  function each(selector, fn) {
+    document.querySelectorAll(selector).forEach(fn);
+  }
+
+  // ---- Choosing the language -------------------------------------------
   function pick(code) {
     return SUPPORTED.indexOf(code) !== -1 ? code : null;
   }
 
-  function stored() {
-    try { return pick(window.localStorage.getItem(KEY)); } catch (e) { return null; }
+  function fromStorage() {
+    try { return pick(window.localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
   }
 
-  function save(code) {
-    try { window.localStorage.setItem(KEY, code); } catch (e) { /* storage may be blocked */ }
+  function saveToStorage(code) {
+    try { window.localStorage.setItem(STORAGE_KEY, code); } catch (e) { /* storage may be blocked */ }
   }
 
+  // A present but invalid ?lang value falls back to the default (AC-13); a missing one is ignored.
   function fromQuery() {
-    try { return pick(new URLSearchParams(window.location.search).get('lang')); } catch (e) { return null; }
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      return q === null ? null : (pick(q) || DEFAULT);
+    } catch (e) { return null; }
   }
 
   function fromBrowser() {
-    var l = (navigator.language || '').slice(0, 2).toLowerCase();
-    return pick(l);
+    return pick((navigator.language || '').slice(0, 2).toLowerCase());
   }
 
+  // ---- Applying the dictionary -----------------------------------------
   function setMeta(dict) {
     document.title = dict['meta.title'];
     var m = document.querySelector('meta[name="description"]');
     if (m) { m.setAttribute('content', dict['meta.desc']); }
   }
 
-  function apply(code) {
-    var dict = window.I18N[code];
-    if (!dict) { return; }
-    document.documentElement.setAttribute('lang', code);
-    setMeta(dict);
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n');
-      if (dict[k] !== undefined) { el.textContent = dict[k]; }
+  function translateText(dict) {
+    each('[data-i18n]', function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) { el.textContent = dict[key]; }
     });
-    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+  }
+
+  // data-i18n-attr="attribute:key;attribute:key"
+  function translateAttributes(dict) {
+    each('[data-i18n-attr]', function (el) {
       el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
-        var p = pair.split(':');
-        if (p.length === 2 && dict[p[1]] !== undefined) { el.setAttribute(p[0], dict[p[1]]); }
+        var parts = pair.split(':');
+        if (parts.length === 2 && dict[parts[1]] !== undefined) { el.setAttribute(parts[0], dict[parts[1]]); }
       });
     });
-    document.querySelectorAll('[data-lang]').forEach(function (b) {
+  }
+
+  function markActiveButton(code) {
+    each('[data-lang]', function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === code ? 'true' : 'false');
     });
+  }
+
+  function updateAddressBar(code) {
     try {
       var url = new URL(window.location.href);
       url.searchParams.set('lang', code);
@@ -56,32 +71,49 @@
     } catch (e) { /* ignore */ }
   }
 
+  function apply(code) {
+    var dict = window.I18N[code];
+    if (!dict) { return; }
+    document.documentElement.setAttribute('lang', code);
+    setMeta(dict);
+    translateText(dict);
+    translateAttributes(dict);
+    markActiveButton(code);
+    updateAddressBar(code);
+  }
+
   function setLang(code) {
-    var c = pick(code) || DEFAULT;
-    save(c);
-    apply(c);
+    var chosen = pick(code) || DEFAULT;
+    saveToStorage(chosen);
+    apply(chosen);
   }
 
-  var menuBtn = document.querySelector('.menu-btn');
-  var nav = document.getElementById('nav');
-  function closeMenu() {
-    if (!menuBtn) { return; }
-    menuBtn.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
+  // ---- Mobile menu -----------------------------------------------------
+  function initMenu() {
+    var button = document.querySelector('.menu-btn');
+    var nav = document.getElementById('nav');
+    if (!button || !nav) { return; }
+
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('open', open);
+    }
+
+    button.addEventListener('click', function () {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { setOpen(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); }
+    });
   }
 
-  document.querySelectorAll('[data-lang]').forEach(function (b) {
+  // ---- Start -----------------------------------------------------------
+  each('[data-lang]', function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
   });
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      var open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      nav.classList.toggle('open', !open);
-    });
-    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { closeMenu(); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); } });
-  }
-
-  setLang(fromQuery() || stored() || fromBrowser() || DEFAULT);
+  initMenu();
+  setLang(fromQuery() || fromStorage() || fromBrowser() || DEFAULT);
 })();
