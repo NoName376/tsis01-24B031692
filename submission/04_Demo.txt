@@ -1,5 +1,5 @@
 URL: https://noname376.github.io/tsis01-24B031692/src/
-Commit: a9b45a71a61b02923aaa9c56cf34286cac65ede5 (tag v1.0)
+Commit: a0c012fc19f1d43842894e47e876cc931888e469 (tag v1.0)
 Test credentials: not required
 Known limitations:
 - Single page: without JavaScript only English is shown
